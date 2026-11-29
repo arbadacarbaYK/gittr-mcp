@@ -35,7 +35,7 @@ flowchart TB
   Agent["AI host<br/>Cursor / Claude / …"]
   MCP["★ YOU ARE HERE · gittr-mcp<br/>this repo · agent tools"]
   UI["gittr Client<br/>gittr.space"]
-  Bridge["gitnostr Bridge<br/>git.gittr.space<br/>SSH / HTTPS git"]
+  Bridge["gittr-git-bridge<br/>git.gittr.space<br/>SSH / HTTPS git"]
   RelayGittr["gittr Pyramid relay<br/>relay.gittr.space<br/>wss · open forge + GRASP"]
   Relays["Other Nostr relays"]
   Pages["Pages / nsite<br/>pages.gittr.space"]
@@ -60,7 +60,7 @@ flowchart TB
 | Piece | Host / link | How MCP uses it |
 | --- | --- | --- |
 | **gittr Client** | [gittr on gittr.space](https://gittr.space/npub1n2ph08n4pqz4d3jk6n2p35p2f4ldhc5g5tu7dhftfpueajf4rpxqfjhzmc/gittr?branch=main) · `gittr.space` | Same product; MCP mirrors forge actions (repos, issues, PRs, bounties) |
-| **gitnostr Bridge** | [gitnostr on gittr.space](https://gittr.space/npub1n2ph08n4pqz4d3jk6n2p35p2f4ldhc5g5tu7dhftfpueajf4rpxqfjhzmc/gitnostr?branch=main) · **`git.gittr.space`** | `pushToBridge`, file list, merge clones over HTTPS |
+| **gittr-git-bridge** | [gittr-git-bridge on gittr.space](https://gittr.space/npub1n2ph08n4pqz4d3jk6n2p35p2f4ldhc5g5tu7dhftfpueajf4rpxqfjhzmc/gittr-git-bridge?branch=main) · **`git.gittr.space`** | `pushToBridge`, file list, merge clones over HTTPS |
 | **Pages / nsite** | [nsite-gateway](https://gittr.space/npub1n2ph08n4pqz4d3jk6n2p35p2f4ldhc5g5tu7dhftfpueajf4rpxqfjhzmc/nsite-gateway) · **`pages.gittr.space`** | Out of band for most MCP git tools |
 | **Blossom** | [gittr-blossom](https://gittr.space/npub1n2ph08n4pqz4d3jk6n2p35p2f4ldhc5g5tu7dhftfpueajf4rpxqfjhzmc/gittr-blossom?branch=master) · **`blossom.gittr.space`** | Blob storage Pages uploads land on |
 | **gittr Pyramid relay** | [pyramid](https://gittr.space/npub1n2ph08n4pqz4d3jk6n2p35p2f4ldhc5g5tu7dhftfpueajf4rpxqfjhzmc/pyramid) · **`relay.gittr.space`** | Prefer in relay lists when publishing NIP-34 |
