@@ -24,13 +24,13 @@
 
 ### Docs
 - Agent map is [docs/AGENT-WORKFLOW.md](docs/AGENT-WORKFLOW.md): `mirrorRepo` for a forge repo, `pushToBridge` only for file edits.
-- The parity doc no longer calls the gittr website “ngit”. ngit is Dan Conway’s client and GRASP relays (`relay.ngit.dev`, `ngit.danconwaydev.com`).
+- The parity doc names gittr’s own website and git server. ngit stays the other program in the comparison table.
 
 ## 1.0.10 (2026-10-13)
 
 ### Fixes
 - **`mirrorRepo` matches a website Push of a GitHub repo.** It updates the git server to the forge commits (history stays, a second call refreshes), announces the same git servers, and publishes the branch tips. `importRemoteToBridge` does that git update when the owner key is available. `pushToBridge` is still a snapshot and drops that history.
-- **Same clone list as the website:** `publishRepoAnnouncement` always adds gittr, ngit, gitnostr, shakespeare, and danconway. A forge URL in `clone` is moved to `source`. `publishRepoState` is sent to those same git relays.
+- **Same clone list as the website:** `publishRepoAnnouncement` always adds `git.gittr.space` first, then the other public git hosts the website Push already lists. A forge URL in `clone` is moved to `source`. `publishRepoState` is sent to those same git relays.
 - **Windows keys file:** `loadCredentials()` also reads `.nostr-keys.json` next to `server.js`, uses the OS home directory when `HOME` is unset, and strips a UTF-8 BOM before parsing.
 - **Import is not a refetch:** tool text no longer calls `importRemoteToBridge` a refetch. `pushToBridge` is described as a snapshot that replaces the branch.
 

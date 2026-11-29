@@ -78,7 +78,7 @@ Optional LNbits: `GITTR_LNBITS_URL`, `GITTR_LNBITS_ADMIN_KEY` (or per-call args)
 
 Used in the wild for git + Nostr; availability changes over time:
 
-- `relay.ngit.dev`, `git.shakespeare.diy`, `ngit-relay.nostrver.se`, `git-01.uid.ovh`, `git-02.uid.ovh`, `ngit.danconwaydev.com`, **`git.gittr.space`**
+- **`git.gittr.space`** first. The website Push list has the other public git hosts. Dead hosts are not added.
 
 Prefer **`https://git.gittr.space/<hex-pubkey>/<repo>.git`** for HTTPS git when you want gittr’s git HTTP. Align **`relays`** with your announcement and relay policy.
 

@@ -4,7 +4,7 @@ This document explains what requires signing in gittr-mcp and what doesn't.
 
 **MCP is not the gittr website.** gittr-mcp signs with a local **nsec / hex privkey** (NIP-98 to the bridge, NIP-34 to relays). It does **not** use NIP-07, Amber, or NIP-46. Console lines like `RemoteSigner` / `No OPEN bunker sockets` are from **gittr.space in the browser**, not from this package. Website Push uses NIP-07 or a remote signer; this guide is the agent path only.
 
-A repo announcement uses the same clone addresses as the website Push: `git.gittr.space`, `relay.ngit.dev`, `gitnostr.com`, `ngit.danconwaydev.com`, and `git.shakespeare.diy`. GitHub stays in `source`. `mirrorRepo` copies the forge repo onto gittr’s server first so those addresses have something to serve. The announcement is also sent to `wss://relay.gittr.space`. A socket that never opens does not count as accepted.
+A repo announcement uses the same clone addresses as the website Push, with `git.gittr.space` first. GitHub stays in `source`. `mirrorRepo` copies the forge repo onto gittr’s server first so those addresses have something to serve. The announcement is also sent to `wss://relay.gittr.space`. A socket that never opens does not count as accepted.
 
 ---
 
@@ -148,7 +148,7 @@ Contributors who are **not** on `maintainers` / `merge_maintainers` can still op
 
 ## SSH Keys (gittr bridge — live)
 
-SSH keys for **git clone/push** to `git.gittr.space` are **Nostr kind 52** events (gitnostr). The bridge writes `authorized_keys` for matching pubkeys (owners and permission targets).
+SSH keys for **git clone/push** to `git.gittr.space` are **Nostr kind 52** events. The bridge writes `authorized_keys` for matching pubkeys (owners and permission targets).
 
 - **UI:** Settings → SSH Keys → paste `~/.ssh/id_ed25519.pub` (browser keygen is not OpenSSH-format).
 - **CLI:** `gn ssh-key add ~/.ssh/id_ed25519.pub`
