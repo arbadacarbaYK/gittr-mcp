@@ -43,22 +43,26 @@ Hosts (Cursor, Claude Desktop, etc.) spawn one stdio child per session.
 
 **Verdict:** lockfile used to match because `1.30.0` was inside the affected range. Upgraded so the Dependencies tab stops listing it. Still not an exploitable path in this package.
 
-## SDK lockfile pins (fast-uri / hono / qs)
+## SDK lockfile pins (fast-uri / hono / qs and the November 2026 batch)
 
-OSV.dev matches **transitive** copies that ship with `@modelcontextprotocol/sdk`. gittr-mcp does not import these packages itself. The MCP SDK has not bumped them yet, so `package.json` `overrides` force patched versions:
+OSV.dev matches **transitive** copies that ship with `@modelcontextprotocol/sdk`, plus `node-forge` from the dev packager `@anthropic-ai/mcpb` and `minimatch` from dev `nodemon`. gittr-mcp does not import these packages itself. Upstream has not bumped them yet, so `package.json` `overrides` force patched versions:
 
-| Package | Locked (vulnerable) | Override | Why it showed up |
+| Package | Was locked | Override | Why it showed up |
 | --- | --- | --- | --- |
-| `fast-uri` | 3.1.5, then 3.1.7 | **3.1.8** | AJV JSON Schema validator on the **stdio** `Server` path — actually loaded at startup. 3.1.7 still matches CVE-2026-86472 (host-case confusion) |
-| `hono` | 4.13.0 | **4.13.7** (≥ 4.13.5) | SDK Streamable HTTP examples / `@hono/node-server` — **not** used (stdio only) |
-| `qs` | 6.15.3 | **6.16.0** | Express / body-parser under the SDK HTTP helpers — **not** used on stdio |
+| `fast-uri` | 3.1.8 | **3.1.9** | AJV on the **stdio** `Server` path — loaded at startup. Stay on 3.x (`ajv` asks for `^3`). 3.1.8 still matches scheme spoofing, host confusion, scheme injection, and path equivalence (CVE-2026-110306 / 110180 / 110725 / 110095) |
+| `hono` | 4.13.7 | **4.13.23** | SDK HTTP helpers — **not** used (stdio only). 4.13.7 matches csrf ping, form validator, mount path, serveStatic double-decode, RegExpRouter, and css helper (CVE-2026-126355 / 126356 / 126357 / 109955 / 126358 / 126359) |
+| `@hono/node-server` | 2.1.0 | **2.1.11** | Same unused HTTP stack. 2.1.0 matches backslash path split, WebSocket `ECONNRESET` crash, and serveStatic double-decode (CVE-2026-126210 / 126343 / 118663) |
+| `body-parser` | 2.3.0 | **2.4.0** | Express under the SDK. Trailing bytes after a compressed body (CVE-2026-111181). **Not** used on stdio |
+| `qs` | 6.16.0 | **6.17.1** | Express / body-parser. `stringify` comma arrays (CVE-2026-110816). **Not** used on stdio |
+| `ip-address` | 10.7.3 | **10.7.7** | `express-rate-limit`. Zone-id quadratic match (CVE-2026-111997). **Not** used on stdio |
+| `node-forge` | 1.4.0 | **1.4.4** | `@anthropic-ai/mcpb` only, when a maintainer packs a `.mcpb`. 1.4.0 matches the Forge X.509, PKCS, PEM, TLS, and ASN.1 batch. 1.4.3 is the first clean release; 1.4.4 is current |
+| `minimatch` | 10.2.6 | **11.0.9** | `nodemon` (dev). Glob-parts DoS is fixed only from **11.0.1** (CVE-2026-118764); the 10.x line has no fix. nodemon calls `minimatch()` and 11 still ships that CommonJS export |
 | `proxy-addr` | 2.0.7 | **2.0.8** | Express `req.ip` helper — **not** used on stdio. 2.0.7 is CVE-2026-90711 (critical IP spoof) |
-| `brace-expansion` | 5.0.9 | **5.0.12** | `nodemon` → `minimatch` (dev). Same brace DoS family as the gittr UI pins |
-| `ip-address` | 10.4.0 | **10.7.3** | `express-rate-limit` — **not** used on stdio. `>=10.4.0` still resolved a vulnerable 10.4.0 |
+| `brace-expansion` | 5.0.9 | **5.0.12** | `minimatch` (dev). Same brace DoS family as the gittr UI pins |
 
-**CVEs covered:** fast-uri CVE-2026-75931 / 75975 / 75899 / 76172 / 86472; hono CVE-2026-84363 / 84364 / 84365; qs CVE-2026-82417 / 82562; proxy-addr CVE-2026-90711; brace-expansion CVE-2026-102276 / 102277 / 102278; ip-address link-local / special-range checks through 10.7.0.
+**Earlier CVEs still covered by these floors:** fast-uri CVE-2026-75931 / 75975 / 75899 / 76172 / 86472; hono CVE-2026-84363 / 84364 / 84365; qs CVE-2026-82417 / 82562; proxy-addr CVE-2026-90711; brace-expansion CVE-2026-102276 / 102277 / 102278; ip-address link-local / special-range checks through 10.7.0.
 
-A lockfile match is still not proof gittr-mcp is exploitable (especially hono `toSSG` / query-parser paths). Pinning stops the Dependencies tab from flagging known-patched versions inside the `.mcpb`.
+A lockfile match is still not proof gittr-mcp is exploitable (especially hono / express / forge paths the stdio server never calls). Pinning stops the Dependencies tab from flagging known-patched versions inside the `.mcpb`.
 
 ## CVE-2023-54404 / GHSA-mrhx-c7xc-m3w5
 
@@ -77,4 +81,4 @@ A lockfile match is still not proof gittr-mcp is exploitable (especially hono `t
 - resolved SDK is below `1.31.0` (CVE-2026-104850 floor; also covers CVE-2026-25536), or
 - `server.js` starts importing Streamable HTTP / SSE MCP transports, or
 - resource-template APIs are wired in without an explicit triage update here, or
-- lockfile `fast-uri` / `hono` / `qs` / `proxy-addr` / `brace-expansion` / `ip-address` fall below the override floors.
+- lockfile `body-parser` / `fast-uri` / `hono` / `@hono/node-server` / `qs` / `proxy-addr` / `brace-expansion` / `ip-address` / `minimatch` / `node-forge` fall below the override floors.

@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Security
+- Raise `overrides` so the November 2026 OSV batch is outside the affected ranges: `body-parser@2.4.0`, `fast-uri@3.1.9`, `hono@4.13.23`, `@hono/node-server@2.1.11`, `qs@6.17.1`, `ip-address@10.7.7`, `node-forge@1.4.4`, `minimatch@11.0.9`. These are transitive (MCP SDK, the `.mcpb` packager, and nodemon). The server still speaks stdio only. See `docs/SECURITY-ADVISORIES.md`.
 - Pin `zod` to **4.6.7** in both `dependencies` and `overrides`, so `@anthropic-ai/mcpb` cannot keep `zod@3.25.76`. CVE-2023-54404 / GHSA-mrhx-c7xc-m3w5 covers every Zod release before 4.6.6. The MCP server does not import Zod; the packaging tool does, for local manifest files.
 - Refuse to start on Node older than 22.23.4, 24.22.1, or 26.12.1. Node 18 and 20 have no patch for the October 2026 certificate and Brotli bugs.
 

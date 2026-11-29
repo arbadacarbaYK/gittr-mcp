@@ -298,7 +298,7 @@ GITTR_TEST_NSEC=nsec1... npm run test:live:matrix
 - Do **not** commit `.nostr-keys.json`, `.env`, or real `nsec` values.  
 - Bridge auth uses **NIP-98**; treat agent transcripts as sensitive.  
 - Only **`.nostr-keys.json.example`** belongs in git.
-- The gittr **Dependencies** tab can list matches inside the MCP SDK. gittr-mcp talks stdio only (it is a server, not an OAuth client). `@modelcontextprotocol/sdk` stays on **^1.32.1** or newer so CVE-2026-104850 is not in the lockfile. `overrides` pin patched `fast-uri`, `hono`, `qs`, and **zod 4.6.7** (CVE-2023-54404 — the server does not parse visitor arrays with Zod). Details: [docs/SECURITY-ADVISORIES.md](docs/SECURITY-ADVISORIES.md).
+- The gittr **Dependencies** tab can list matches inside the MCP SDK and the packager. gittr-mcp talks stdio only (it is a server, not an OAuth client). `@modelcontextprotocol/sdk` stays on **^1.32.1** or newer so CVE-2026-104850 is not in the lockfile. `overrides` pin patched `fast-uri@3.1.9`, `hono@4.13.23`, `@hono/node-server@2.1.11`, `body-parser@2.4.0`, `qs@6.17.1`, `ip-address@10.7.7`, `node-forge@1.4.4`, `minimatch@11.0.9`, and **zod 4.6.7**. Details: [docs/SECURITY-ADVISORIES.md](docs/SECURITY-ADVISORIES.md).
 
 ---
 
