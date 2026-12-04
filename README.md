@@ -85,7 +85,7 @@ These are the **processes** people actually run; each maps to MCP tools the agen
 - Private repos are **hidden from Explore/home/profile listings** for strangers.
 - **Direct URL** still shows the repo name with a **Private** badge; unauthorized viewers see a lock screen (no code).
 - **SSH / CLI / API reads** use the same ACL as the web UI: your **npub** must be owner or maintainer (`addCollaborator` or Settings → Contributors on gittr.space).
-- **SSH key registration** is unchanged — keys identify *you*; private repos only check whether *your pubkey* has read permission.
+- **SSH key registration** identifies *you*. New keys are Ed25519 (`ssh-keygen -t ed25519`); paste `~/.ssh/id_ed25519.pub` in Settings → SSH Keys. `git.gittr.space` has no password. Private repos still check whether *your npub* has read permission. Agents skip SSH and use HTTPS.
 
 ### Day-to-day development
 - **`pushToBridge`** — update files on a branch (NIP-98 auth to gittr bridge); optional **`deletedPaths`** / **`allowTreeShrink`** for file or folder deletes (parity with Code-tab trash).  
