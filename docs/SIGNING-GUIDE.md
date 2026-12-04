@@ -153,7 +153,7 @@ SSH keys for **git clone/push** to `git.gittr.space` are **Nostr kind 52** event
 - **UI:** Settings → SSH Keys → paste `~/.ssh/id_ed25519.pub` (browser keygen is not OpenSSH-format).
 - **CLI:** `gn ssh-key add ~/.ssh/id_ed25519.pub`
 - **Not** the same as GitHub OAuth on that page (import/API only).
-- **MCP** uses HTTPS + Nostr auth headers, not SSH. Prefer `https://git.gittr.space/<hex>/<repo>.git`.
+- **MCP** uses HTTPS + Nostr auth headers, not SSH. Prefer `https://git.gittr.space/<hex>/<repo>.git`. The November 2026 OpenSSH password bypass and the post-quantum key-exchange notes do not change this path. New human SSH keys should still be Ed25519.
 
 ---
 
